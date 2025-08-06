@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài giảng: Tách kim loại và Sử dụng hợp kim - Thầy Lâm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- MathJax Script -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #f0fdf4; /* green-50 */
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-button.active {
+            border-color: #fbbf24; /* amber-400 */
+            background-color: #fefce8; /* yellow-50 */
+            color: #166534; /* green-800 */
+            font-weight: 700;
+        }
+        .pill-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .pill-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .secondary-button:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .quiz-option:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .quiz-option.selected {
+            border-width: 2px;
+            border-color: #2563eb; /* blue-600 */
+        }
+        .quiz-option.correct {
+            background-color: #dcfce7; /* green-100 */
+            border-color: #22c55e; /* green-500 */
+        }
+        .quiz-option.incorrect {
+            background-color: #fee2e2; /* red-100 */
+            border-color: #ef4444; /* red-500 */
+        }
+        .flagged {
+            color: #f59e0b; /* amber-500 */
+        }
+        /* Animation for AI thinking */
+        .dot-flashing {
+            position: relative;
+            width: 10px;
+            height: 10px;
+            border-radius: 5px;
+            background-color: #166534;
+            color: #166534;
+            animation: dotFlashing 1s infinite linear alternate;
+            animation-delay: .5s;
+        }
+
+        .dot-flashing::before, .dot-flashing::after {
+            content: '';
+            display: inline-block;
+            position: absolute;
+            top: 0;
+        }
+
+        .dot-flashing::before {
+            left: -15px;
+            width: 10px;
+            height: 10px;
+            border-radius: 5px;
+            background-color: #166534;
+            color: #166534;
+            animation: dotFlashing 1s infinite alternate;
+            animation-delay: 0s;
+        }
+
+        .dot-flashing::after {
+            left: 15px;
+            width: 10px;
+            height: 10px;
+            border-radius: 5px;
+            background-color: #166534;
+            color: #166534;
+            animation: dotFlashing 1s infinite alternate;
+            animation-delay: 1s;
+        }
+
+        @keyframes dotFlashing {
+            0% {
+                background-color: #166534;
+            }
+            50%,
+            100% {
+                background-color: #a7f3d0;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Cover Page -->
+    <div id="cover-page" class="fixed inset-0 bg-gradient-to-br from-green-100 to-yellow-100 flex flex-col items-center justify-center z-50 p-4">
+        <div id="ad-banner" class="absolute top-4 right-4 bg-white p-2 rounded-lg shadow-lg max-w-xs z-10">
+            <button onclick="document.getElementById('ad-banner').style.display='none'" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold">&times;</button>
+            <img src="https://i.imgur.com/rbnI9oR.png" alt="Quảng cáo" class="rounded">
+        </div>
+        <div class="text-center">
+            <h1 class="text-4xl md:text-6xl font-bold text-green-800 mb-2">Hóa Học Lớp 9</h1>
+            <p class="text-2xl md:text-3xl text-yellow-600 mb-4">Chuyên đề: Tách kim loại và Sử dụng hợp kim</p>
+            <p class="text-xl text-gray-600 mb-8">Biên soạn: Thầy Lâm</p>
+            <button id="start-learning-btn" class="pill-button text-white font-bold py-3 px-8 rounded-full bg-gradient-to-r from-green-500 to-green-700 text-lg">
+                Bắt đầu học
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="container mx-auto p-4 md:p-8 hidden">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-green-800">Chuyên đề: Tách kim loại và Sử dụng hợp kim</h1>
+            <p class="text-lg text-yellow-600">Với Thầy Lâm</p>
+        </header>
+
+        <!-- Tabs -->
+        <div class="mb-6 border-b border-gray-200">
+            <nav class="flex space-x-2 md:space-x-4 -mb-px" aria-label="Tabs">
+                <button onclick="showTab('intro')" class="tab-button active whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm md:text-base">
+                    Giới thiệu
+                </button>
+                <button onclick="showTab('separation')" class="tab-button whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm md:text-base">
+                    Tách kim loại
+                </button>
+                <button onclick="showTab('alloys')" class="tab-button whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm md:text-base">
+                    Sử dụng hợp kim
+                </button>
+                <button onclick="showTab('quiz')" class="tab-button whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm md:text-base">
+                    Kiểm tra
+                </button>
+            </nav>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="tab-content-container">
+            <!-- Intro Tab -->
+            <div id="intro" class="tab-content active p-4 bg-white rounded-lg shadow">
+                <h2 class="text-2xl font-bold text-green-700 mb-4">Lời chào từ Thầy Lâm!</h2>
+                <p class="mb-4">
+                    Chào các em học sinh thân mến! Hôm nay, thầy trò chúng ta sẽ cùng nhau khám phá một chủ đề vô cùng thú vị và thực tế: làm thế nào để "giải cứu" các kim loại từ hợp chất của chúng và cách chúng ta "kết bạn" chúng lại với nhau để tạo ra hợp kim với những tính năng vượt trội.
+                </p>
+                <p class="mb-4">
+                    Các em có biết không, câu chuyện về kim loại cũng giống như câu chuyện về những người bạn. Có những kim loại thích "đi một mình", nhưng cũng có những kim loại khi "chơi chung" với nhau lại tạo nên một tập thể vững mạnh hơn rất nhiều. Bài học này sẽ giúp các em hiểu rõ hơn về "tính cách" của từng kim loại và cách "kết nối" chúng.
+                </p>
+                <p>Hãy cùng thầy bắt đầu hành trình khám phá thế giới kim loại đầy màu sắc này nhé!</p>
+            </div>
+
+            <!-- Separation Tab -->
+            <div id="separation" class="tab-content p-4 bg-white rounded-lg shadow">
+                <h2 class="text-2xl font-bold text-green-700 mb-4">Tab 1: Tách kim loại khỏi hợp chất</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2">Tóm tắt kiến thức</h3>
+                        <p class="mb-2">Nguyên tắc chung để điều chế kim loại là <strong>khử ion kim loại thành nguyên tử kim loại</strong>.</p>
+                        <p class="mb-2 text-center font-mono bg-gray-100 p-2 rounded">\( \mathrm{M^{n+}} + \mathrm{ne} \rightarrow \mathrm{M} \)</p>
+                        <p class="mb-4">Có 3 phương pháp chính tùy thuộc vào độ hoạt động của kim loại:</p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><strong>Nhiệt luyện:</strong> Dùng chất khử mạnh (\(\mathrm{CO}\), \(\mathrm{H_2}\), \(\mathrm{C}\), \(\mathrm{Al}\)) để khử oxit của các kim loại trung bình yếu (sau Al).
+                                <br><em>Ví dụ:</em> \( \mathrm{Fe_2O_3} + 3\mathrm{CO} \rightarrow 2\mathrm{Fe} + 3\mathrm{CO_2} \)
+                            </li>
+                            <li><strong>Thủy luyện:</strong> Dùng kim loại mạnh hơn (không dùng kim loại tan trong nước) đẩy kim loại yếu hơn ra khỏi dung dịch muối.
+                                <br><em>Ví dụ:</em> \( \mathrm{Fe} + \mathrm{CuSO_4} \rightarrow \mathrm{FeSO_4} + \mathrm{Cu} \)
+                            </li>
+                            <li><strong>Điện phân:</strong> Dùng dòng điện để khử ion kim loại.
+                                <br><em>Ví dụ điện phân nóng chảy:</em> \( 2\mathrm{Al_2O_3} \rightarrow 4\mathrm{Al} + 3\mathrm{O_2} \)
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2">Mô phỏng: Điện phân nóng chảy \(\mathrm{Al_2O_3}\)</h3>
+                        <div class="border rounded-lg p-2 bg-gray-50">
+                            <svg id="electrolysis-svg" viewBox="0 0 300 200" class="w-full h-auto">
+                                <!-- Beaker -->
+                                <path d="M50 180 H250 V50 H50 Z" stroke="#4b5563" fill="#e0f2fe" stroke-width="2"/>
+                                <!-- Electrodes -->
+                                <rect id="cathode" x="80" y="20" width="20" height="100" fill="#6b7280"/>
+                                <rect id="anode" x="200" y="20" width="20" height="100" fill="#6b7280"/>
+                                <!-- Wires -->
+                                <line x1="90" y1="20" x2="90" y2="10" stroke="#333" stroke-width="2"/>
+                                <line x1="210" y1="20" x2="210" y2="10" stroke="#333" stroke-width="2"/>
+                                <line x1="90" y1="10" x2="70" y2="10" stroke="#333" stroke-width="2"/>
+                                <line x1="210" y1="10" x2="230" y2="10" stroke="#333" stroke-width="2"/>
+                                <!-- Battery -->
+                                <line x1="70" y1="5" x2="70" y2="15" stroke="#333" stroke-width="4"/>
+                                <line x1="65" y1="5" x2="65" y2="15" stroke="#333" stroke-width="2"/>
+                                <text x="50" y="15" font-size="12">-</text>
+                                <line x1="230" y1="5" x2="230" y2="15" stroke="#333" stroke-width="4"/>
+                                <text x="235" y="15" font-size="12">+</text>
+                                <!-- Labels -->
+                                <text x="80" y="130" font-size="10">Catot (-)</text>
+                                <text x="200" y="130" font-size="10">Anot (+)</text>
+                                <text x="120" y="70" font-size="12" fill="#1e3a8a">Al<tspan dy="5">3+</tspan>, O<tspan dy="5">2-</tspan></text>
+                            </svg>
+                            <button onclick="startElectrolysis()" class="mt-2 w-full secondary-button bg-green-600 text-white py-1 px-3 rounded-md">Bắt đầu điện phân</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- AI Interaction -->
+                <div class="mt-8 border-t pt-6">
+                    <h3 class="text-xl font-semibold mb-2 text-green-800">Góc tương tác với Thầy Lâm AI</h3>
+                    <div class="bg-yellow-50 p-4 rounded-lg">
+                        <textarea id="ai-question-separation" class="w-full p-2 border rounded-md" rows="3" placeholder="Bạn có câu hỏi gì về việc tách kim loại không?"></textarea>
+                        <button onclick="askAI('separation')" class="mt-2 secondary-button bg-yellow-500 text-white font-bold py-2 px-4 rounded-md">Gửi câu hỏi</button>
+                        <div id="ai-answer-separation" class="mt-4 p-3 bg-white rounded-md min-h-[50px]"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alloys Tab -->
+            <div id="alloys" class="tab-content p-4 bg-white rounded-lg shadow">
+                 <h2 class="text-2xl font-bold text-green-700 mb-4">Tab 2: Hợp kim và ứng dụng</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2">Tóm tắt kiến thức</h3>
+                        <p class="mb-2"><strong>Hợp kim</strong> là vật liệu kim loại chứa một kim loại cơ bản và một số kim loại hoặc phi kim khác.</p>
+                        <p class="mb-4">Hợp kim thường có những tính chất hóa học tương tự kim loại cơ bản nhưng tính chất vật lí và cơ học lại rất khác (thường cứng hơn, bền hơn, có nhiệt độ nóng chảy thấp hơn).</p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><strong>Thép:</strong> Hợp kim của Sắt (\(\mathrm{Fe}\)) với Cacbon (\(\mathrm{C}\)) (từ 0.01% - 2%) và một số nguyên tố khác. Cứng và bền hơn sắt.</li>
+                            <li><strong>Gang:</strong> Hợp kim của Sắt (\(\mathrm{Fe}\)) với Cacbon (\(\mathrm{C}\)) (trên 2%). Giòn hơn thép nhưng chịu nén tốt.</li>
+                            <li><strong>Duralumin:</strong> Hợp kim của Nhôm (\(\mathrm{Al}\)) với Đồng (\(\mathrm{Cu}\)), Magie (\(\mathrm{Mg}\)),... Nhẹ và bền, dùng trong công nghiệp hàng không.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2">Mô phỏng: Tạo hợp kim</h3>
+                        <div class="border rounded-lg p-2 bg-gray-50">
+                            <svg id="alloy-svg" viewBox="0 0 300 200" class="w-full h-auto">
+                                <!-- Initial metals -->
+                                <g id="metalA_group"></g>
+                                <g id="metalB_group"></g>
+                                <!-- Alloyed structure -->
+                                <g id="alloy_group" opacity="0"></g>
+                            </svg>
+                            <button onclick="startAlloying()" class="mt-2 w-full secondary-button bg-green-600 text-white py-1 px-3 rounded-md">Tạo hợp kim</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- AI Interaction -->
+                <div class="mt-8 border-t pt-6">
+                    <h3 class="text-xl font-semibold mb-2 text-green-800">Góc tương tác với Thầy Lâm AI</h3>
+                    <div class="bg-yellow-50 p-4 rounded-lg">
+                        <textarea id="ai-question-alloys" class="w-full p-2 border rounded-md" rows="3" placeholder="Bạn có thắc mắc gì về hợp kim không?"></textarea>
+                        <button onclick="askAI('alloys')" class="mt-2 secondary-button bg-yellow-500 text-white font-bold py-2 px-4 rounded-md">Gửi câu hỏi</button>
+                        <div id="ai-answer-alloys" class="mt-4 p-3 bg-white rounded-md min-h-[50px]"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Tab -->
+            <div id="quiz" class="tab-content p-4 bg-white rounded-lg shadow">
+                <div id="quiz-start-screen">
+                    <h2 class="text-2xl font-bold text-green-700 mb-4">Bài kiểm tra kiến thức</h2>
+                    <p class="mb-4">Hãy cùng xem các em đã nắm vững kiến thức đến đâu nhé. Nhập tên của mình và bắt đầu nào!</p>
+                    <div class="max-w-sm mx-auto">
+                        <label for="student-name" class="block mb-2 font-medium">Tên của bạn:</label>
+                        <input type="text" id="student-name" class="w-full p-2 border rounded-md mb-4" placeholder="Ví dụ: Nguyễn Văn An">
+                        <button id="start-quiz-btn" class="w-full pill-button text-white font-bold py-3 px-8 rounded-full bg-gradient-to-r from-yellow-400 to-amber-500 text-lg">Bắt đầu làm bài</button>
+                    </div>
+                </div>
+                <div id="quiz-container" class="hidden">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 id="question-counter" class="text-lg font-bold">Câu 1/15</h3>
+                        <div class="flex items-center space-x-2">
+                           <span id="question-timer" class="text-sm font-mono bg-gray-100 px-2 py-1 rounded">0s</span>
+                           <button id="flag-btn" onclick="toggleFlag()" title="Đánh dấu câu hỏi này" class="text-gray-400 hover:text-amber-500 text-2xl">
+                                &#9873; <!-- Flag symbol -->
+                           </button>
+                        </div>
+                    </div>
+                    <div id="question-text" class="text-lg mb-6 p-4 bg-green-50 rounded-md"></div>
+                    <div id="answer-options" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                    <div class="flex justify-between mt-8">
+                        <button id="prev-btn" onclick="navigateQuestion(-1)" class="secondary-button bg-gray-300 text-gray-700 py-2 px-6 rounded-md">Câu trước</button>
+                        <button id="next-btn" onclick="navigateQuestion(1)" class="secondary-button bg-green-600 text-white py-2 px-6 rounded-md">Câu tiếp</button>
+                        <button id="submit-quiz-btn" onclick="confirmSubmission()" class="hidden secondary-button bg-blue-600 text-white py-2 px-6 rounded-md">Nộp bài</button>
+                    </div>
+                    <div id="flagged-questions-nav" class="mt-6 border-t pt-4">
+                        <p class="font-semibold mb-2">Câu hỏi đã đánh dấu:</p>
+                        <div id="flag-list" class="flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Submission Confirmation Modal -->
+    <div id="submission-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-xl p-8 max-w-sm text-center">
+            <h3 class="text-xl font-bold mb-4">Xác nhận nộp bài</h3>
+            <p class="mb-6">Bạn có chắc chắn muốn nộp bài không? Bạn sẽ không thể thay đổi câu trả lời sau khi nộp.</p>
+            <div class="flex justify-center gap-4">
+                <button onclick="document.getElementById('submission-modal').style.display='none'" class="secondary-button bg-gray-300 text-gray-800 py-2 px-6 rounded-md">Hủy</button>
+                <button onclick="processSubmission()" class="secondary-button bg-red-600 text-white py-2 px-6 rounded-md">Nộp bài</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Result Modal -->
+    <div id="result-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-lg shadow-xl p-6 md:p-8 max-w-2xl w-full text-center max-h-[90vh] overflow-y-auto">
+            <h3 class="text-2xl font-bold mb-2 text-green-800">Kết quả bài làm</h3>
+            <p id="result-score" class="text-4xl font-bold text-yellow-500 mb-4"></p>
+            <p id="result-feedback" class="text-lg mb-6"></p>
+            
+            <div id="ai-analysis-container" class="text-left bg-green-50 p-4 rounded-lg mb-6">
+                <h4 class="font-bold text-green-700 mb-2">Nhận xét từ Thầy Lâm AI</h4>
+                <div id="ai-analysis-content" class="prose prose-sm max-w-none"></div>
+                <div id="auto-save-status" class="mt-2 text-sm italic"></div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <button onclick="document.getElementById('result-modal').style.display='none'; showTab('quiz');" class="secondary-button bg-gray-300 text-gray-800 py-2 px-6 rounded-md">Đóng</button>
+                <button onclick="downloadSummary()" class="secondary-button bg-blue-600 text-white py-2 px-6 rounded-md">Tải xuống Tóm tắt</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loading overlay -->
+    <div id="loading-overlay" class="fixed inset-0 bg-white bg-opacity-75 hidden items-center justify-center z-50">
+        <div class="text-center">
+            <div class="dot-flashing mx-auto"></div>
+            <p class="mt-4 text-green-800 font-semibold">Đang xử lý, vui lòng chờ...</p>
+        </div>
+    </div>
+
+
+    <script>
+        // --- CONFIGURATION ---
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwfh83cZmAhwg76_d03dXTih58akRjDUgOA8XxOwf8DxQm8S9JjU7VjuzJIMZqa_rAgsg/exec";
+
+        // --- GLOBAL STATE ---
+        let currentTab = 'intro';
+        let studentName = '';
+        let questions = [];
+        let studentAnswers = [];
+        let questionTimers = [];
+        let currentQuestionIndex = 0;
+        let questionStartTime;
+        let lastQuizResult = null;
+        let lastQuizDetailedResults = null; // NEW: Store detailed results
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('start-learning-btn').addEventListener('click', () => {
+                document.getElementById('cover-page').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+            });
+            
+            document.getElementById('start-quiz-btn').addEventListener('click', startQuiz);
+            initAlloySVG();
+        });
+
+        // --- TAB NAVIGATION ---
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.querySelectorAll('.tab-button').forEach(button => button.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.querySelector(`button[onclick="showTab('${tabId}')"]`).classList.add('active');
+            currentTab = tabId;
+        }
+
+        // --- SVG ANIMATIONS ---
+        function startElectrolysis() {
+            const svg = document.getElementById('electrolysis-svg');
+            const existingBubbles = svg.querySelectorAll('.bubble, .ion');
+            existingBubbles.forEach(b => b.remove());
+
+            for (let i = 0; i < 5; i++) {
+                const ion = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                ion.setAttribute('cx', 150 + (Math.random() - 0.5) * 50);
+                ion.setAttribute('cy', 100 + (Math.random() - 0.5) * 40);
+                ion.setAttribute('r', 3);
+                ion.setAttribute('fill', '#3b82f6');
+                ion.classList.add('ion');
+                svg.appendChild(ion);
+                const animate = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
+                animate.setAttribute('path', `M${ion.getAttribute('cx')},${ion.getAttribute('cy')} L90,120`);
+                animate.setAttribute('dur', `${2 + Math.random() * 2}s`);
+                animate.setAttribute('fill', 'freeze');
+                ion.appendChild(animate);
+                animate.beginElement();
+            }
+
+            for (let i = 0; i < 5; i++) {
+                const ion = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                const startX = 150 + (Math.random() - 0.5) * 50;
+                const startY = 100 + (Math.random() - 0.5) * 40;
+                ion.setAttribute('cx', startX);
+                ion.setAttribute('cy', startY);
+                ion.setAttribute('r', 4);
+                ion.setAttribute('fill', '#ef4444');
+                ion.classList.add('bubble');
+                svg.appendChild(ion);
+                const animateMove = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
+                animateMove.setAttribute('path', `M${startX},${startY} L210,120`);
+                animateMove.setAttribute('dur', `${2 + Math.random() * 2}s`);
+                animateMove.setAttribute('fill', 'freeze');
+                animateMove.setAttribute('id', `move${i}`);
+                ion.appendChild(animateMove);
+                const animateBubble = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
+                animateBubble.setAttribute('path', 'M210,120 L210,20');
+                animateBubble.setAttribute('dur', '1.5s');
+                animateBubble.setAttribute('begin', `move${i}.end`);
+                animateBubble.setAttribute('fill', 'freeze');
+                ion.appendChild(animateBubble);
+                const animateFade = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+                animateFade.setAttribute('attributeName', 'opacity');
+                animateFade.setAttribute('from', '1');
+                animateFade.setAttribute('to', '0');
+                animateFade.setAttribute('dur', '1.5s');
+                animateFade.setAttribute('begin', `move${i}.end`);
+                animateFade.setAttribute('fill', 'freeze');
+                ion.appendChild(animateFade);
+                animateMove.beginElement();
+            }
+        }
+
+        function initAlloySVG() {
+            const svg = document.getElementById('alloy-svg');
+            const metalA_group = document.getElementById('metalA_group');
+            const metalB_group = document.getElementById('metalB_group');
+            for(let i = 0; i < 20; i++) {
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', 50 + (Math.random() - 0.5) * 40);
+                circle.setAttribute('cy', 100 + (Math.random() - 0.5) * 80);
+                circle.setAttribute('r', 5);
+                circle.setAttribute('fill', '#facc15');
+                metalA_group.appendChild(circle);
+            }
+            for(let i = 0; i < 10; i++) {
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', 250 + (Math.random() - 0.5) * 40);
+                circle.setAttribute('cy', 100 + (Math.random() - 0.5) * 80);
+                circle.setAttribute('r', 3);
+                circle.setAttribute('fill', '#78716c');
+                metalB_group.appendChild(circle);
+            }
+        }
+
+        function startAlloying() {
+            const svg = document.getElementById('alloy-svg');
+            const alloy_group = document.getElementById('alloy_group');
+            alloy_group.innerHTML = '';
+            document.getElementById('metalA_group').style.opacity = '0';
+            document.getElementById('metalB_group').style.opacity = '0';
+            alloy_group.style.opacity = '1';
+            let positions = [];
+            for (let row = 0; row < 6; row++) {
+                for (let col = 0; col < 10; col++) {
+                    positions.push({x: 50 + col * 20, y: 50 + row * 20});
+                }
+            }
+            positions = positions.sort(() => 0.5 - Math.random());
+            for(let i = 0; i < 20; i++) {
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                const pos = positions.pop();
+                circle.setAttribute('cx', pos.x);
+                circle.setAttribute('cy', pos.y);
+                circle.setAttribute('r', 5);
+                circle.setAttribute('fill', '#facc15');
+                alloy_group.appendChild(circle);
+            }
+            for(let i = 0; i < 10; i++) {
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                const pos = positions.pop();
+                circle.setAttribute('cx', pos.x);
+                circle.setAttribute('cy', pos.y);
+                circle.setAttribute('r', 3);
+                circle.setAttribute('fill', '#78716c');
+                alloy_group.appendChild(circle);
+            }
+        }
+
+        // --- AI INTERACTION ---
+        async function askAI(tab) {
+            const questionInput = document.getElementById(`ai-question-${tab}`);
+            const answerDiv = document.getElementById(`ai-answer-${tab}`);
+            const question = questionInput.value.trim();
+            if (!question) {
+                answerDiv.innerHTML = '<p class="text-red-600">Vui lòng nhập câu hỏi của bạn.</p>';
+                return;
+            }
+            answerDiv.innerHTML = '<div class="dot-flashing mx-auto my-4"></div>';
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                     method: 'POST',
+                     mode: 'cors',
+                     cache: 'no-cache',
+                     body: JSON.stringify({ action: 'askAI', question: question }),
+                });
+                if (!response.ok) {
+                    throw new Error(`Lỗi máy chủ: ${response.status} ${response.statusText}`);
+                }
+                const data = await response.json();
+                answerDiv.innerHTML = `<p>${data.answer.replace(/\n/g, '<br>')}</p>`;
+                questionInput.value = '';
+            } catch (error) {
+                console.error('Error asking AI:', error);
+                answerDiv.innerHTML = `<p class="text-red-600">Rất tiếc, đã có lỗi xảy ra khi kết nối với Thầy Lâm AI. (${error.message})</p>`;
+            }
+        }
+
+        // --- QUIZ LOGIC ---
+        async function startQuiz() {
+            studentName = document.getElementById('student-name').value.trim();
+            if (!studentName) {
+                alert('Vui lòng nhập tên của bạn để bắt đầu!');
+                return;
+            }
+            document.getElementById('loading-overlay').style.display = 'flex';
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: 'getQuestions' })
+                });
+                if (!response.ok) throw new Error('Không thể tải câu hỏi.');
+                questions = await response.json();
+                if (!Array.isArray(questions) || questions.length === 0) {
+                    throw new Error('Không nhận được câu hỏi hợp lệ từ máy chủ.');
+                }
+                studentAnswers = new Array(questions.length).fill(null);
+                questionTimers = new Array(questions.length).fill(0);
+                currentQuestionIndex = 0;
+                lastQuizResult = null;
+                lastQuizDetailedResults = null;
+                document.getElementById('quiz-start-screen').style.display = 'none';
+                document.getElementById('quiz-container').style.display = 'block';
+                displayQuestion(currentQuestionIndex);
+            } catch (error) {
+                console.error('Error starting quiz:', error);
+                alert('Đã có lỗi xảy ra khi tải câu hỏi. Vui lòng kiểm tra lại URL Script và đảm bảo đã triển khai đúng cách.');
+            } finally {
+                document.getElementById('loading-overlay').style.display = 'none';
+            }
+        }
+
+        function displayQuestion(index) {
+            if (index < 0 || index >= questions.length) return;
+            if (questionStartTime) {
+                const timeTaken = (new Date() - questionStartTime) / 1000;
+                questionTimers[currentQuestionIndex] += timeTaken;
+            }
+            currentQuestionIndex = index;
+            const question = questions[index];
+            document.getElementById('question-counter').textContent = `Câu ${index + 1}/${questions.length}`;
+            const questionTextEl = document.getElementById('question-text');
+            questionTextEl.innerHTML = question.question;
+            const optionsContainer = document.getElementById('answer-options');
+            optionsContainer.innerHTML = '';
+            if (question.type === 'mc') {
+                question.options.forEach((option, i) => {
+                    const button = document.createElement('button');
+                    button.className = 'quiz-option p-4 border rounded-lg text-left transition duration-200';
+                    button.innerHTML = `<span class="font-bold mr-2">${String.fromCharCode(65 + i)}.</span> ${option}`;
+                    button.onclick = () => selectAnswer(index, i);
+                    if (studentAnswers[index]?.answer === i) {
+                        button.classList.add('selected');
+                    }
+                    optionsContainer.appendChild(button);
+                });
+            }
+            if (window.MathJax) {
+                window.MathJax.typesetPromise([questionTextEl, optionsContainer]).catch((err) => console.log('MathJax typesetting error:', err));
+            }
+            questionStartTime = new Date();
+            updateTimerDisplay();
+            updateNavigationButtons();
+            updateFlagButton();
+            updateFlagList();
+        }
+        
+        let timerInterval;
+        function updateTimerDisplay() {
+            clearInterval(timerInterval);
+            const timerEl = document.getElementById('question-timer');
+            let seconds = Math.round(questionTimers[currentQuestionIndex] || 0);
+            timerEl.textContent = `${seconds}s`;
+            timerInterval = setInterval(() => {
+                seconds++;
+                timerEl.textContent = `${seconds}s`;
+            }, 1000);
+        }
+
+        function selectAnswer(qIndex, answer) {
+            studentAnswers[qIndex] = {
+                id: questions[qIndex].id,
+                answer: answer,
+                flagged: studentAnswers[qIndex]?.flagged || false
+            };
+            const optionsContainer = document.getElementById('answer-options');
+            const buttons = optionsContainer.querySelectorAll('.quiz-option');
+            buttons.forEach(btn => btn.classList.remove('selected'));
+            if (questions[qIndex].type === 'mc' && buttons[answer]) {
+                buttons[answer].classList.add('selected');
+            }
+            setTimeout(() => {
+                if (currentQuestionIndex < questions.length - 1) {
+                    navigateQuestion(1);
+                } else {
+                    document.getElementById('submit-quiz-btn').classList.add('animate-pulse');
+                }
+            }, 300);
+        }
+
+        function navigateQuestion(direction) {
+            const newIndex = currentQuestionIndex + direction;
+            if (newIndex >= 0 && newIndex < questions.length) {
+                displayQuestion(newIndex);
+            }
+        }
+
+        function goToQuestion(index) {
+            displayQuestion(index);
+        }
+
+        function updateNavigationButtons() {
+            document.getElementById('prev-btn').style.visibility = (currentQuestionIndex > 0) ? 'visible' : 'hidden';
+            document.getElementById('next-btn').style.display = (currentQuestionIndex < questions.length - 1) ? 'block' : 'none';
+            document.getElementById('submit-quiz-btn').style.display = (currentQuestionIndex === questions.length - 1) ? 'block' : 'none';
+        }
+
+        function toggleFlag() {
+            if (!studentAnswers[currentQuestionIndex]) {
+                studentAnswers[currentQuestionIndex] = { id: questions[currentQuestionIndex].id, answer: null, flagged: true };
+            } else {
+                studentAnswers[currentQuestionIndex].flagged = !studentAnswers[currentQuestionIndex].flagged;
+            }
+            updateFlagButton();
+            updateFlagList();
+        }
+        
+        function updateFlagButton() {
+            const flagBtn = document.getElementById('flag-btn');
+            if (studentAnswers[currentQuestionIndex]?.flagged) {
+                flagBtn.classList.add('flagged');
+            } else {
+                flagBtn.classList.remove('flagged');
+            }
+        }
+
+        function updateFlagList() {
+            const flagListContainer = document.getElementById('flag-list');
+            flagListContainer.innerHTML = '';
+            studentAnswers.forEach((ans, index) => {
+                if (ans?.flagged) {
+                    const flagLink = document.createElement('button');
+                    flagLink.className = 'bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-sm hover:bg-amber-200';
+                    flagLink.textContent = `Câu ${index + 1}`;
+                    flagLink.onclick = () => goToQuestion(index);
+                    flagListContainer.appendChild(flagLink);
+                }
+            });
+        }
+
+        function confirmSubmission() {
+            document.getElementById('submission-modal').style.display = 'flex';
+        }
+
+        async function processSubmission() {
+            document.getElementById('submission-modal').style.display = 'none';
+            document.getElementById('loading-overlay').style.display = 'flex';
+            if (questionStartTime) {
+                const timeTaken = (new Date() - questionStartTime) / 1000;
+                questionTimers[currentQuestionIndex] += timeTaken;
+                clearInterval(timerInterval);
+            }
+            const submissionData = studentAnswers.map((ans, i) => ({
+                id: questions[i].id,
+                answer: ans ? ans.answer : null,
+                timeTaken: Math.round(questionTimers[i] || 0)
+            }));
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        action: 'submitQuiz',
+                        name: studentName,
+                        answers: submissionData
+                    })
+                });
+                if (!response.ok) throw new Error('Lỗi khi nộp bài.');
+                const result = await response.json();
+                displayResults(result);
+                saveSummaryToDriveAutomatically();
+            } catch (error) {
+                console.error('Error submitting quiz:', error);
+                alert('Đã có lỗi xảy ra khi nộp bài. Vui lòng thử lại.');
+            } finally {
+                document.getElementById('loading-overlay').style.display = 'none';
+            }
+        }
+        
+        function displayResults(result) {
+            lastQuizResult = result;
+            lastQuizDetailedResults = result.detailedResults || []; // Store detailed results
+            document.getElementById('result-score').textContent = `${result.percentage}% (${result.correctCount}/${result.total})`;
+            document.getElementById('result-feedback').textContent = result.feedbackComment;
+            document.getElementById('ai-analysis-content').innerHTML = result.analysis.replace(/\n/g, '<br>');
+            document.getElementById('auto-save-status').innerHTML = '';
+            document.getElementById('result-modal').style.display = 'flex';
+            showCorrectAnswers();
+        }
+        
+        function showCorrectAnswers() {
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('quiz-start-screen').style.display = 'block';
+            document.getElementById('student-name').value = '';
+        }
+
+        // --- SUMMARY FUNCTIONS (UPDATED) ---
+        async function saveSummaryToDriveAutomatically() {
+            const summaryHTML = generateSummaryHTML();
+            const statusEl = document.getElementById('auto-save-status');
+            statusEl.textContent = 'Đang lưu tóm tắt và kết quả vào Drive...';
+            statusEl.className = 'mt-2 text-sm italic text-gray-500';
+
+            try {
+                 await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        action: 'saveSummaryToDrive',
+                        name: studentName,
+                        content: summaryHTML
+                    })
+                });
+                statusEl.textContent = '✓ Đã tự động lưu tóm tắt và kết quả vào Google Drive.';
+                statusEl.className = 'mt-2 text-sm italic text-green-600';
+            } catch(error) {
+                console.error('Error auto-saving to drive:', error);
+                statusEl.textContent = '✗ Có lỗi khi tự động lưu tóm tắt vào Drive.';
+                statusEl.className = 'mt-2 text-sm italic text-red-600';
+            }
+        }
+
+        function downloadSummary() {
+            const summaryHTML = generateSummaryHTML();
+            const blob = new Blob([summaryHTML], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Ket-qua-va-Tom-tat - ${studentName}.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+        
+        function generateSummaryHTML() {
+            const separationContent = document.getElementById('separation').querySelector('.grid').innerHTML;
+            const alloyContent = document.getElementById('alloys').querySelector('.grid').innerHTML;
+            
+            let resultHTML = '';
+            if (lastQuizResult) {
+                resultHTML = `
+                    <div class="content-block" style="background-color: #fefce8;">
+                        <h2>Kết quả bài làm</h2>
+                        <p><strong>Điểm số:</strong> ${lastQuizResult.correctCount}/${lastQuizResult.total} (${lastQuizResult.percentage}%)</p>
+                        <p><strong>Nhận xét:</strong> ${lastQuizResult.feedbackComment}</p>
+                        <hr style="margin: 15px 0;">
+                        <h3>Phân tích chi tiết từ Thầy Lâm AI</h3>
+                        <div>${lastQuizResult.analysis.replace(/\n/g, '<br>')}</div>
+                    </div>
+                `;
+            }
+
+            let detailedResultsHTML = '';
+            if (lastQuizDetailedResults && lastQuizDetailedResults.length > 0) {
+                detailedResultsHTML += '<h3>Chi tiết bài làm</h3><table style="width:100%; border-collapse: collapse;" border="1"><thead><tr style="background-color:#f0fdf4;">' +
+                                    '<th style="padding: 8px;">Câu hỏi</th><th style="padding: 8px;">Câu trả lời của bạn</th><th style="padding: 8px;">Đáp án đúng</th></tr></thead><tbody>';
+                
+                lastQuizDetailedResults.forEach(res => {
+                    const rowStyle = res.isCorrect ? 'style="background-color: #dcfce7;"' : 'style="background-color: #fee2e2;"';
+                    detailedResultsHTML += `<tr ${rowStyle}>` +
+                                        `<td style="padding: 8px;">${res.questionText}</td>` +
+                                        `<td style="padding: 8px;">${res.studentAnswer}</td>` +
+                                        `<td style="padding: 8px;">${res.correctAnswer}</td>` +
+                                        `</tr>`;
+                });
+
+                detailedResultsHTML += '</tbody></table>';
+            }
+
+
+            return `
+                <!DOCTYPE html>
+                <html lang="vi">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Kết quả và Tóm tắt - ${studentName}</title>
+                    <style>
+                        body { font-family: sans-serif; line-height: 1.6; padding: 20px; max-width: 800px; margin: auto; }
+                        h1, h2, h3 { color: #15803d; }
+                        .content-block { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+                        table { width: 100%; border-collapse: collapse; }
+                        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+                    </style>
+                    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async><\/script>
+                </head>
+                <body>
+                    <h1>Kết quả và Tóm tắt bài giảng</h1>
+                    <p>Học sinh: <strong>${studentName}</strong></p>
+                    <hr>
+                    ${resultHTML}
+                    <div class="content-block">
+                        ${detailedResultsHTML}
+                    </div>
+                    <div class="content-block">
+                        <h2>Tóm tắt lý thuyết: Tách kim loại</h2>
+                        ${separationContent}
+                    </div>
+                    <div class="content-block">
+                        <h2>Tóm tắt lý thuyết: Hợp kim</h2>
+                        ${alloyContent}
+                    </div>
+                </body>
+                </html>
+            `.replace(/<button.*<\/button>/g, '');
+        }
+    </script>
+</body>
+</html>
